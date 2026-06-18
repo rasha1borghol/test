@@ -6,7 +6,7 @@
   <div class="hero__media">
     <img src="assets/img/youth.webp" alt="Young footballers training at PowerPlay XI">
   </div>
-  <img class="float-ball" src="assets/img/ball.svg" alt="">
+  <div class="float-ball"><img src="assets/img/ball.svg" alt=""></div>
   <div class="container">
     <div class="hero__inner">
       <span class="eyebrow reveal" data-i18n="home.eyebrow">Elite Football Development · UAE</span>

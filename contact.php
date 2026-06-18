@@ -42,7 +42,7 @@
 
       <!-- Demo form -->
       <form id="demoForm" class="reveal" data-delay="1" novalidate>
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 18px">
+        <div class="form-row">
           <div class="field">
             <label data-i18n="contact.form.name">Full Name</label>
             <input type="text" required data-i18n-ph="contact.form.name" placeholder="Full Name">
@@ -56,7 +56,7 @@
           <label data-i18n="contact.form.email">Email Address</label>
           <input type="email" required data-i18n-ph="contact.form.email" placeholder="Email Address">
         </div>
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 18px">
+        <div class="form-row">
           <div class="field">
             <label data-i18n="contact.form.age">Player Age Group</label>
             <select>

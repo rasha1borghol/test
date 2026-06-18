@@ -140,7 +140,18 @@
   const BALL_SVG =
     'data:image/svg+xml;utf8,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#0C2A17" stroke-width="2"/><path d="M32 14l9 6-3 11H26l-3-11z" fill="#0C2A17"/><path d="M14 30l7 4 4 12-8 4-7-9zM50 30l-7 4-4 12 8 4 7-9zM32 52l-7-2 3 9h8l3-9z" fill="#0C2A17"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+      '<defs><radialGradient id="s" cx="38%" cy="32%" r="75%"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#f3f5f4"/><stop offset="100%" stop-color="#aab3ae"/></radialGradient>' +
+      '<clipPath id="c"><circle cx="50" cy="50" r="47"/></clipPath></defs>' +
+      '<circle cx="50" cy="50" r="47" fill="url(%23s)" stroke="#1d2a22" stroke-width="1.4"/>' +
+      '<g clip-path="url(%23c)" fill="#14181a" stroke="#5a635d" stroke-width="1.3" stroke-linejoin="round">' +
+      '<g stroke="#6b746e" fill="none"><line x1="50" y1="36" x2="50" y2="3"/><line x1="63.3" y1="45.7" x2="94.7" y2="35.5"/><line x1="58.2" y1="61.3" x2="77.6" y2="88"/><line x1="41.8" y1="61.3" x2="22.4" y2="88"/><line x1="36.7" y1="45.7" x2="5.3" y2="35.5"/></g>' +
+      '<path d="M50 36 L63.3 45.7 L58.2 61.3 L41.8 61.3 L36.7 45.7 Z"/>' +
+      '<path d="M69.4 12.3 L79.86 19.9 L75.87 32.2 L62.93 32.2 L58.94 19.9 Z"/>' +
+      '<path d="M81.4 49.2 L91.86 56.8 L87.87 69.1 L74.93 69.1 L70.94 56.8 Z"/>' +
+      '<path d="M50 72 L60.46 79.6 L56.47 91.9 L43.53 91.9 L39.54 79.6 Z"/>' +
+      '<path d="M18.6 49.2 L29.06 56.8 L25.07 69.1 L12.13 69.1 L8.14 56.8 Z"/>' +
+      '<path d="M30.6 12.3 L41.06 19.9 L37.07 32.2 L24.13 32.2 L20.14 19.9 Z"/></g></svg>'
     );
 
   function shootBall(fromEl) {
@@ -157,12 +168,14 @@
 
     const dx = (Math.random() * 200 - 100);
     const dy = -(window.innerHeight * 0.55 + Math.random() * 120);
+    const spin = dx < 0 ? -1160 : 1160;
     const anim = ball.animate(
       [
-        { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 },
-        { transform: `translate(${dx}px, ${dy}px) rotate(720deg) scale(.5)`, opacity: 0 }
+        { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+        { transform: `translate(${dx * 0.5}px, ${dy}px) rotate(${spin * 0.6}deg) scale(.7)`, opacity: 1, offset: 0.6 },
+        { transform: `translate(${dx}px, ${dy * 0.86}px) rotate(${spin}deg) scale(.45)`, opacity: 0, offset: 1 }
       ],
-      { duration: 850, easing: "cubic-bezier(.2,.7,.2,1)" }
+      { duration: 950, easing: "cubic-bezier(.16,.7,.3,1)" }
     );
     anim.onfinish = () => ball.remove();
   }

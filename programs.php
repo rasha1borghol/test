@@ -47,7 +47,7 @@
       <h2 style="margin:14px 0" data-i18n="programs.pricing.h2">Simple, Transparent Pricing</h2>
       <p class="lead" style="margin-inline:auto" data-i18n="programs.pricing.sub">Flexible sessions designed around your child’s needs. Sibling families enjoy a 10% discount.</p>
     </div>
-    <div class="grid cards" style="grid-template-columns:repeat(4,1fr)">
+    <div class="grid cards cards--4">
       <?php
         $tiers = [
           ['price.60.t','AED 70','price.per', false],

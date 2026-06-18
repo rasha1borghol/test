@@ -71,7 +71,7 @@
       <span class="eyebrow" data-i18n="about.why.eyebrow">Why PowerPlay XI</span>
       <h2 style="margin-top:14px" data-i18n="about.why.h2">A Standard You Can Feel</h2>
     </div>
-    <div class="grid cards" style="grid-template-columns:repeat(4,1fr)">
+    <div class="grid cards cards--4">
       <?php
         $why = [
           ['🎓','about.why1.t','about.why1.d'],
